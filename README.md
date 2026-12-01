@@ -1,6 +1,6 @@
 # Titik Main
 
-Titik Main adalah aplikasi berbasis web untuk pengelolaan dan reservasi lapangan olahraga. Aplikasi ini dikembangkan sebagai proyek kelompok mata kuliah Penerapan Teknologi Internet dengan menggunakan Laravel.
+Titik Main adalah aplikasi berbasis web untuk pengelolaan dan reservasi lapangan olahraga. Aplikasi ini dikembangkan sebagai proyek kelompok mata kuliah Penerapan Teknologi Internet menggunakan framework Laravel.
 
 ## Anggota Kelompok
 
@@ -16,78 +16,137 @@ Titik Main adalah aplikasi berbasis web untuk pengelolaan dan reservasi lapangan
 - MySQL / MariaDB
 - Bootstrap 5
 - Blade Template
-- JavaScript dan Vite
+- JavaScript
+- Vite
 
-## Fitur
+## Fitur Aplikasi
 
-Fitur yang telah dikembangkan:
-- Registrasi dan login pengguna.
-- Pembagian hak akses admin dan user.
-- Middleware untuk membatasi akses administrator.
-- Pengelolaan kategori olahraga.
-- Struktur data lapangan dan relasi dengan kategori.
+### Autentikasi dan Hak Akses
+- Registrasi akun pengguna.
+- Login dan logout.
+- Pembagian hak akses Administrator dan Pemain.
+- Middleware untuk membatasi akses halaman administrator.
 
-Kategori olahraga:
+### Pengelolaan Kategori Olahraga
+- Menampilkan kategori olahraga.
+- Menambahkan kategori.
+- Mengedit kategori.
+- Menghapus kategori.
+- Relasi kategori dengan lapangan.
+
+### Pengelolaan Lapangan
+- Menampilkan daftar lapangan.
+- Menambahkan lapangan beserta kategori olahraga.
+- Mengedit informasi lapangan.
+- Menghapus lapangan.
+- Mengatur fasilitas, harga per jam, dan ketersediaan lapangan.
+
+### Reservasi Lapangan
+- Pemain dapat membuat reservasi lapangan.
+- Menampilkan jadwal ketersediaan lapangan.
+- Validasi tanggal dan waktu reservasi.
+- Mencegah bentrok jadwal reservasi.
+- Menghitung total biaya berdasarkan durasi pemakaian.
+- Pemain dapat melihat dan membatalkan reservasi miliknya.
+- Administrator dapat mengelola data reservasi.
+
+### Pembayaran
+- Simulasi pembayaran menggunakan QRIS.
+- Simulasi pembayaran menggunakan Virtual Account.
+- Batas waktu pembayaran selama 90 detik.
+- Pengelolaan status reservasi berdasarkan proses pembayaran.
+
+### Kategori Olahraga
+
 - Basketball
 - Futsal
 - Badminton
 
 ## Instalasi dan Menjalankan Aplikasi
 
-1. Clone repository:
+### 1. Clone Repository
 
-   ```bash
-   git clone <URL_REPOSITORY>
-   cd Titik-Main
-   ```
+```bash
+git clone https://github.com/raden-10124051/Titik-Main.git
+cd Titik-Main
+```
 
-2. Install dependency:
+### 2. Install Dependencies
 
-   ```bash
-   composer install
-   npm install
-   ```
+```bash
+composer install
+npm install
+```
 
-3. Buat file konfigurasi:
+### 3. Konfigurasi Environment
 
-   ```bash
-   copy .env.example .env
-   ```
+Salin file `.env.example` menjadi `.env`.
 
-4. Buat database MySQL dengan nama `titik_main`, lalu sesuaikan konfigurasi database pada file `.env`.
+```bash
+copy .env.example .env
+```
 
-5. Generate application key:
+Sesuaikan konfigurasi database pada file `.env`:
 
-   ```bash
-   php artisan key:generate
-   ```
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=titik_main
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-6. Jalankan migration:
+Buat database MySQL dengan nama `titik_main` terlebih dahulu.
 
-   ```bash
-   php artisan migrate
-   ```
+### 4. Generate Application Key
 
-7. Buat akun administrator:
+```bash
+php artisan key:generate
+```
 
-   ```bash
-   php artisan db:seed --class=AdminSeeder
-   ```
+### 5. Jalankan Migration
 
-8. Jalankan aplikasi:
+```bash
+php artisan migrate
+```
 
-   ```bash
-   npm run build
-   php artisan serve
-   ```
+Perintah tersebut akan membuat tabel-tabel yang dibutuhkan aplikasi berdasarkan file migration yang tersedia.
 
-9. Buka aplikasi melalui:
+### 6. Buat Akun Administrator
 
-   http://127.0.0.1:8000
+```bash
+php artisan db:seed --class=AdminSeeder
+```
+
+### 7. Build Assets
+
+```bash
+npm run build
+```
+
+### 8. Jalankan Aplikasi
+
+```bash
+php artisan serve
+```
+
+Buka aplikasi melalui browser:
+
+http://127.0.0.1:8000
 
 ## Akun Administrator
 
-Untuk lingkungan pengembangan lokal:
+Akun administrator untuk lingkungan pengembangan lokal:
 
-- Email: admin@titikmain.com
-- Password: admin12345
+| Keterangan | Informasi |
+|---|---|
+| Email | admin@titikmain.com |
+| Password | admin12345 |
+| Role | admin |
+
+## Catatan
+
+- Pembayaran QRIS dan Virtual Account pada aplikasi ini merupakan simulasi untuk kebutuhan proyek.
+- Akun pemain dapat dibuat melalui halaman registrasi.
+- Pastikan database sudah dibuat dan konfigurasi `.env` sudah sesuai sebelum menjalankan migration.
