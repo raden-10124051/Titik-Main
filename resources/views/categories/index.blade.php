@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="d-flex justify-content-between align-items-center">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
             <h2 class="page-title h4 mb-0">Kategori Olahraga</h2>
             <a href="{{ route('categories.create') }}" class="btn btn-primary">
                 Tambah Kategori
@@ -17,7 +17,7 @@
     <div class="card border-0 shadow-sm">
         <div class="card-body p-0">
             <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
+                <table class="table table-hover align-middle mb-0 category-table">
                     <thead class="table-light">
                         <tr>
                             <th class="ps-4" width="70">No.</th>

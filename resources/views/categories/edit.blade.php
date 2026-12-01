@@ -6,7 +6,7 @@
     <div class="row justify-content-center">
         <div class="col-lg-7">
             <div class="card border-0 shadow-sm">
-                <div class="card-body p-4">
+                <div class="card-body p-4 category-form">
                     <form action="{{ route('categories.update', $category) }}" method="POST">
                         @csrf
                         @method('PUT')
@@ -39,7 +39,7 @@
                             @enderror
                         </div>
 
-                        <div class="d-flex justify-content-end gap-2">
+                        <div class="d-flex justify-content-end gap-2 category-form-actions">
                             <a href="{{ route('categories.index') }}" class="btn btn-secondary">Kembali</a>
                             <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
                         </div>
