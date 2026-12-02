@@ -1,6 +1,6 @@
 # Titik Main
 
-Titik Main adalah aplikasi berbasis web untuk pengelolaan dan reservasi lapangan olahraga. Aplikasi ini dikembangkan sebagai proyek kelompok mata kuliah Penerapan Teknologi Internet menggunakan framework Laravel.
+Aplikasi yang dikembangkan bernama Titik Main, yaitu platform pemesanan lapangan olahraga berbasis web yang menyediakan layanan reservasi lapangan secara online. Aplikasi ini dikembangkan sebagai proyek kelompok mata kuliah Penerapan Teknologi Internet menggunakan framework Laravel.
 
 ## Anggota Kelompok
 
